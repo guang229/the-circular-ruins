@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> The Circular Ruins </title>
+        <link rel="stylesheet" href="finalpage.css">
+    </head>
+
+    <body>
+        <video id="bg-video" autoplay muted playsinline>
+            <source src="imgs/flames.mp4" type="video/mp4" />
+        </video>
+
+        <div class="content">
+            <div class="fade-in-text">
+                <p>Do you still think you are awake?</p>
+            </div>
+            <div class="fade-in-text swap-text-container">
+                <span class="original-text">Or are you ready to let go of this illusion of control.</span>
+                <span class="hover-text"><a class="link" href="index.html">Let go</a></span>
+        </div>
+            </div>
+        <script>
+            const video = document.getElementById('bg-video');
+
+            video.addEventListener('ended', () => {
+                setTimeout(() => {
+                    video.currentTime = 0; // rewind to start (optional, usually default)
+                    video.play();
+                }, 30000);
+            });
+        </script>
+    </body>
+</html>

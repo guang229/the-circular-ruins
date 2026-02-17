@@ -1,0 +1,63 @@
+@font-face {
+        font-family: 'PP Writer';
+        src: url('fonts/PPWriter-Thin.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+}
+
+@font-face {
+        font-family: 'Petitfleur';
+        src: url('fonts/PETIFL__\ copy.TTF') format('ttf');
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+}
+
+body{
+    margin:0;
+    background-color: #251a13;
+    background: radial-gradient(circle, #251a13 15%, #110903 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    min-height:100vh;
+    cursor: url('imgs/match1.png'), auto;
+
+}
+
+p {
+    font-family: 'PP Writer', serif;
+    color: rgba(159, 198, 208, 0.5);
+    font-size: 1.5em;
+    margin: 2em;
+    text-align: center;
+}
+
+.container {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-left: 4em;
+    margin-right: 4em;
+}
+
+p span {
+    display: inline-block;              
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+p span:hover {
+    background: radial-gradient(circle at 100% 50%, #c82c05, #fc681e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.campfire {
+    width: 50em;
+    height: auto;
+    margin-top: 2em;
+    cursor: url('imgs/match1.png'), auto;
+}

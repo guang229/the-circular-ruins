@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> The Circular Ruins </title>
+        <link rel="stylesheet" href="page5.css">
+    </head>
+
+    <body>
+        <div class="container">
+            <p>
+                <span>His</span> <span>misgivings</span> <span>ended</span> <span>abruptly,</span> <span>but</span> <span>not</span> <span>without</span> <span>certain</span> <span>forewarnings.</span> <span>First</span> <span>(after</span> <span>a</span> <span>long</span> <span>drought)</span> <span>a</span> <span>remote</span> <span>cloud,</span> <span>as</span> <span>light</span> <span>as</span> <span>a</span> <span>bird,</span> <span>appeared</span> <span>on</span> <span>a</span> <span>hill;</span> <span>then,</span> <span>toward</span> <span>the</span> <span>South,</span> <span>the</span> <span>sky</span> <span>took</span> <span>on</span> <span>the</span> <span>rose</span> <span>color</span> <span>of</span> <span>leopard's</span> <span>gums;</span> <span>then</span> <span>came</span> <span>clouds</span> <span>of</span> <span>smoke</span> <span>which</span> <span>rusted</span> <span>the</span> <span>metal</span> <span>of</span> <span>the</span> <span>nights;</span> <span>afterwards</span> <span>came</span> <span>the</span> <span>panic-stricken</span> <span>flight</span> <span>of</span> <span>wild</span> <span>animals.</span> <span>For</span> <span>what</span> <span>had</span> <span>happened</span> <span>many</span> <span>centuries</span> <span>before</span> <span>was</span> <span>repeating</span> <span>itself.</span> <span>The</span> <span>ruins</span> <span>of</span> <span>the</span> <span>sanctuary</span> <span>of</span> <span>the</span> <span>god</span> <span>of</span> <span>Fire</span> <span>was</span> <span>destroyed</span> <span>by</span> <span>fire.</span> <span>In</span> <span>a</span> <span>dawn</span> <span>without</span> <span>birds,</span> <span>the</span> <span>wizard</span> <span>saw</span> <span>the</span> <span>concentric</span> <span>fire</span> <span>licking</span> <span>the</span> <span>walls.</span> <span>For</span> <span>a</span> <span>moment,</span> <span>he</span> <span>thought</span> <span>of</span> <span>taking</span> <span>refuge</span> <span>in</span> <span>the</span> <span>water,</span> <span>but</span> <span>then</span> <span>he</span> <span>understood</span> <span>that</span> <span>death</span> <span>was</span> <span>coming</span> <span>to</span> <span>crown</span> <span>his</span> <span>old</span> <span>age</span> <span>and</span> <span>absolve</span> <span>him</span> <span>from</span> <span>his</span> <span>labors.</span> <span>He</span> <span>walked</span> <span>toward</span> <span>the</span> <span>sheets</span> <span>of</span> <span>flame.</span> <span>They</span> <span>did</span> <span>not</span> <span>bite</span> <span>his</span> <span>flesh,</span> <span>they</span> <span>caressed</span> <span>him</span> <span>and</span> <span>flooded</span> <span>him</span> <span>without</span> <span>heat</span> <span>or</span> <span>combustion.</span> <span>With</span> <span>relief,</span> <span>with</span> <span>humiliation,</span> <span>with</span> <span>terror,</span> <span>he</span> <span>understood</span> <span>that</span> <span>he</span> <span>also</span> <span>was</span> <span>an</span> <span>illusion,</span> <span>that</span> <span>someone</span> <span>else</span> <span>was</span> <span>dreaming</span> <span>him.</span>
+            </p>
+        </div>
+
+        <div>
+            <p>
+                The flame is dying, but is there a way to return to reality?
+            </p>
+        </div>
+
+        <div class="swap-text-container">
+            <span class="original-text">Light the match to find out.</span>
+            <span class="hover-text"><a class="link" href="finalpage.html">OR YOU MAY CEASE TO EXIST.</a></span>
+        </div>
+
+        <div>
+            <img id="matchbox" class="matchbox" src="imgs/matchbox.png" usemap="#image-map">
+            <map name="image-map">
+                <area class="matchstrip" shape="poly" coords="134,186,132,246,434,312,443,245" href="index.html">
+            </map>
+        </div>
+
+        <div id="smoke">
+        </div>
+
+        <script>
+            let smoke = document.getElementById('smoke');
+            const clickedWords = new Set(); // track clicked spans
+
+            function createSmoke(e) {
+                        // don't create smoke while user is hovering interactive hover-text
+                        const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+                        if (elUnder && elUnder.closest('.swap-text-container')) return;
+
+                        let elem = document.createElement('div');
+                elem.classList.add('smoke-puff');
+
+                elem.style.left = e.pageX + 'px';
+                elem.style.top = e.pageY + 'px';
+                smoke.appendChild(elem);
+
+                elem.addEventListener('animationend', () => {
+                    elem.remove();
+                });
+            }
+
+            document.addEventListener('mousemove', createSmoke);
+
+            document.querySelectorAll('p span').forEach(span => {
+                span.addEventListener('click', () => {
+                    if (!span.dataset.clicked) {
+                        span.dataset.clicked = 'true';
+                        clickedWords.add(span);
+                    }
+
+                    span.classList.remove('faded');
+                    span.classList.add('active');
+
+                    setTimeout(() => {
+                        span.classList.remove('active');
+                        span.classList.add('faded');
+                    }, 30000);
+
+                    // when user has clicked ten words, switch smoke to grey and change cursor
+                    if (clickedWords.size >= 10) {
+                        smoke.classList.add('grey');
+                        document.body.classList.add('match2-cursor');
+                    }
+                });
+            });
+
+            (function() {
+                const img = document.getElementById('matchbox');
+                if (!img) return;
+
+                function resizeMap() {
+                    const mapName = img.useMap && img.useMap.replace('#','');
+                    if (!mapName) return;
+                    const areas = document.querySelectorAll('map[name="' + mapName + '"] area');
+                    const naturalW = img.naturalWidth || img.width;
+                    const naturalH = img.naturalHeight || img.height;
+                    const displayedW = img.clientWidth;
+                    const displayedH = img.clientHeight || (displayedW * naturalH / naturalW);
+                    const scaleX = displayedW / naturalW;
+                    const scaleY = displayedH / naturalH;
+
+                    areas.forEach(area => {
+                        const original = area.dataset.coords || area.getAttribute('coords');
+                        if (!original) return;
+                        const coords = original.split(',').map(Number);
+                        const scaled = coords.map((v, i) => {
+                            return i % 2 === 0 ? Math.round(v * scaleX) : Math.round(v * scaleY);
+                        });
+                        area.coords = scaled.join(',');
+                    });
+                }
+
+                window.addEventListener('load', resizeMap);
+                window.addEventListener('resize', resizeMap);
+                img.addEventListener('load', resizeMap);
+            })();
+        </script>
+    </body>
+

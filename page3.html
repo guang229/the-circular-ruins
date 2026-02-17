@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> The Circular Ruins </title>
+        <link rel="stylesheet" href="page3.css">
+    </head>
+
+    <body>
+        <div class="container">
+            <p>
+                <span>He</span> <span>understood</span> <span>that</span> <span>modeling</span> <span>the</span> <span>incoherent</span> <span>and</span> <span>vertiginous</span> <span>matter</span> <span>of</span> <span>which</span> <span>dreams</span> <span>are</span> <span>composed</span> <span>was</span> <span>the</span> <span>most</span> <span>difficult</span> <span>task</span> <span>that</span> <span>a</span> <span>man</span> <span>could</span> <span>undertake,</span> <span>even</span> <span>though</span> <span>he</span> <span>should</span> <span>penetrate</span> <span>all</span> <span>the</span> <span>enigmas</span> <span>of</span> <span>a</span> <span>superior</span> <span>and</span> <span>inferior</span> <span>order;</span> <span>much</span> <span>more</span> <span>difficult</span> <span>than</span> <span>weaving</span> <span>a</span> <span>rope</span> <span>out</span> <span>of</span> <span>sand</span> <span>or</span> <span>coining</span> <span>the</span> <span>faceless</span> <span>wind.</span> <span>He</span> <span>swore</span> <span>he</span> <span>would</span> <span>forget</span> <span>the</span> <span>enormous</span> <span>hallucination</span> <span>which</span> <span>had</span> <span>thrown</span> <span>him</span> <span>off</span> <span>at</span> <span>first,</span> <span>and</span> <span>he</span> <span>sought</span> <span>another</span> <span>method</span> <span>of</span> <span>work.</span> <span>Before</span> <span>putting</span> <span>it</span> <span>into</span> <span>execution,</span> <span>he</span> <span>spent</span> <span>a</span> <span>month</span> <span>recovering</span> <span>his</span> <span>strength,</span> <span>which</span> <span>had</span> <span>been</span> <span>squandered</span> <span>by</span> <span>his</span> <span>delirium.</span> <span>He</span> <span>abandoned</span> <span>all</span> <span>premeditation</span> <span>of</span> <span>dreaming</span> <span>and</span> <span>almost</span> <span>immediately</span> <span>succeeded</span> <span>in</span> <span>sleeping</span> <span>a</span> <span>reasonable</span> <span>part</span> <span>of</span> <span>each</span> <span>day.</span> <span>The</span> <span>few</span> <span>times</span> <span>that</span> <span>he</span> <span>had</span> <span>dreams</span> <span>during</span> <span>This</span> <span>period,</span> <span>he</span> <span>paid</span> <span>no</span> <span>attention</span> <span>to</span> <span>them.</span> <span>Before</span> <span>resuming</span> <span>his</span> <span>task,</span> <span>he</span> <span>waited</span> <span>until</span> <span>the</span> <span>moon&apos;s</span> <span>disk</span> <span>was</span> <span>perfect.</span> <span>Then,</span> <span>in</span> <span>the</span> <span>afternoon,</span> <span>he</span> <span>purified</span> <span>himself</span> <span>in</span> <span>the</span> <span>waters</span> <span>of</span> <span>the</span> <span>river,</span> <span>worshiped</span> <span>the</span> <span>planetary</span> <span>gods,</span> <span>pronounced</span> <span>the</span> <span>prescribed</span> <span>syllables</span> <span>of</span> <span>a</span> <span>mighty</span> <span>name,</span> <span>and</span> <span>went</span> <span>to</span> <span>sleep.</span> <span>He</span> <span>dreamed</span> <span>almost</span> <span>immediately,</span> <span>with</span> <span>his</span> <span>heart</span> <span>throbbing.</span>
+            </p>
+        </div>
+
+<div>
+            <p>
+                The flame is dying, relight the match to start dreaming again...
+            </p>
+        </div>
+
+        <div>
+            <img id="matchbox" class="matchbox" src="imgs/matchbox.png" usemap="#image-map">
+            <map name="image-map">
+                <area class="matchstrip" shape="poly" coords="134,186,132,246,434,312,443,245" href="page4.html">
+            </map>
+        </div>
+
+        <div>
+            <p>
+                or you could...
+            </p>
+        </div>
+
+        <div class="swap-text-container">
+            <span class="original-text">stay in reality.</span>
+            <span class="hover-text"><a class="link" href="page1.html">BUT IF IT'S ALL A DREAM?</a></span>
+        </div>
+
+        <div id="smoke">
+        </div>
+
+        <script>
+            let smoke = document.getElementById('smoke');
+            const clickedWords = new Set(); // track clicked spans
+
+            function createSmoke(e) {
+                        // don't create smoke while user is hovering interactive hover-text
+                        const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+                        if (elUnder && elUnder.closest('.swap-text-container')) return;
+
+                        let elem = document.createElement('div');
+                elem.classList.add('smoke-puff');
+
+                elem.style.left = e.pageX + 'px';
+                elem.style.top = e.pageY + 'px';
+                smoke.appendChild(elem);
+
+                elem.addEventListener('animationend', () => {
+                    elem.remove();
+                });
+            }
+
+            document.addEventListener('mousemove', createSmoke);
+
+            document.querySelectorAll('p span').forEach(span => {
+                span.addEventListener('click', () => {
+                    if (!span.dataset.clicked) {
+                        span.dataset.clicked = 'true';
+                        clickedWords.add(span);
+                    }
+
+                    span.classList.remove('faded');
+                    span.classList.add('active');
+
+                    setTimeout(() => {
+                        span.classList.remove('active');
+                        span.classList.add('faded');
+                    }, 30000);
+
+                    // when user has clicked ten words, switch smoke to grey and change cursor
+                    if (clickedWords.size >= 10) {
+                        smoke.classList.add('grey');
+                        document.body.classList.add('match2-cursor');
+                    }
+                });
+            });
+
+            (function() {
+                const img = document.getElementById('matchbox');
+                if (!img) return;
+
+                function resizeMap() {
+                    const mapName = img.useMap && img.useMap.replace('#','');
+                    if (!mapName) return;
+                    const areas = document.querySelectorAll('map[name="' + mapName + '"] area');
+                    const naturalW = img.naturalWidth || img.width;
+                    const naturalH = img.naturalHeight || img.height;
+                    const displayedW = img.clientWidth;
+                    const displayedH = img.clientHeight || (displayedW * naturalH / naturalW);
+                    const scaleX = displayedW / naturalW;
+                    const scaleY = displayedH / naturalH;
+
+                    areas.forEach(area => {
+                        const original = area.dataset.coords || area.getAttribute('coords');
+                        if (!original) return;
+                        const coords = original.split(',').map(Number);
+                        const scaled = coords.map((v, i) => {
+                            return i % 2 === 0 ? Math.round(v * scaleX) : Math.round(v * scaleY);
+                        });
+                        area.coords = scaled.join(',');
+                    });
+                }
+
+                window.addEventListener('load', resizeMap);
+                window.addEventListener('resize', resizeMap);
+                img.addEventListener('load', resizeMap);
+            })();
+        </script>
+    </body>
+

@@ -1,0 +1,114 @@
+@font-face {
+        font-family: 'PP Writer';
+        src: url('fonts/PPWriter-Thin.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+}
+
+@font-face {
+        font-family: 'Petitfleur';
+        src: url('fonts/PETIFL__\ copy.TTF') format('ttf');
+        font-weight: 500;
+        font-style: italic;
+        font-display: swap;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+}
+
+p {
+    font-family: 'PP Writer', serif;
+    color: rgba(159, 198, 208, 0.8);
+    font-size: 1.3em;
+    margin: 2em;
+    text-align: center;
+}
+
+#bg-video {
+    position: fixed;      
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 1080px;
+    object-fit: cover;    
+    z-index: -1;  
+}
+
+.content {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.swap-text-container {
+    position: relative;
+    display:inline-flex;
+    width: 25em;
+    height: 2em;
+    font-size: 1.3em;
+    font-family: 'PP Writer', serif;
+    color: rgba(159, 198, 208, 0.8);
+    text-align: center;
+}
+
+.swap-text-container span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease;
+}
+
+.swap-text-container .original-text {
+    opacity: 1;
+}
+
+.swap-text-container .hover-text {
+    opacity: 0;
+    transition: opacity 1s ease;
+    font-style: italic;
+    cursor: url('imgs/match1.png'), auto;
+
+}
+
+.swap-text-container:hover .original-text {
+    opacity: 0;
+}
+
+.swap-text-container:hover .hover-text {
+    opacity: 1;
+}
+
+.link
+{
+    color: rgba(159, 198, 208, 0.8);
+    text-decoration: none;
+    cursor: url('imgs/match1.png'), auto;
+}
+
+.fade-in-text {
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+  animation-delay: 2s; 
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
